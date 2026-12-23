@@ -135,3 +135,7 @@ MyCONECT Hotel Contactless Service Platform (2023.04 – 2024.12 · iOS)
 Saju-based baby naming service · Native iOS app maintenance
 
 - UI/UX improvements and content additions — added 'Today's Zodiac Horoscope' and 'Tarot New Year Horoscope' content
+
+## Education: Dong Seoul University, Computer Software, 2014.03 ~ 2019.02
+
+I studied Computer Software at Dong Seoul University (a junior college), enrolling in March 2014 and graduating in February 2019.
