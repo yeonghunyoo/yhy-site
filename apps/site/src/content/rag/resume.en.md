@@ -69,11 +69,25 @@ nuvo (Private Photo Service · 2026.11 ~) is a private photo service that gather
 
 ## Experience: Clush · Dispatched to a semiconductor company, 2026.09 ~ Present
 
-Project: Building in-house agents and RAG pipelines for a semiconductor company
+Project: Building a RAG AI agent over a semiconductor company's internal documents
 
-Since September 14, 2026, I have been dispatched to a semiconductor company (client) as a member of Clush to build in-house agents and RAG pipelines.
+Since September 14, 2026, I have been dispatched to a semiconductor company (client) as a member of Clush, developing the agent's admin features and document data management tools for its in-house, document-based RAG AI agent. (React · Milvus · Oracle · S3)
 
-- Responsibilities: Chat agents, advancing RAG data pipelines
+Building the agent admin dashboard
+
+- Charts wired to aggregation APIs visualize token usage and user activity by period
+- Per-document search rankings provide a metric for how often RAG references each document
+
+Managing embedding data for about 60,000 documents in Milvus, improving consistency and contributing to the agent's answer accuracy
+
+- Improved the parser module based on analysis of embedding results
+- Corrected and backfilled bulk data errors in vector collections
+
+Building pipeline operations tools
+
+- Implemented per-stage processing and reprocessing for parsing, VLM interpretation and embedding
+- Introduced queue processing into the existing pipeline for more detailed status tracking
+- Document processing scheduling
 
 ## Experience: Tripaid · iOS Native, 2025.10 ~ 2026.09
 
