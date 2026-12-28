@@ -69,16 +69,15 @@ const groups = stack(locale);
           {
             recent.map((j) => (
               <li class:list={{ now: j.current }}>
-                <details class="career-entry">
-                  <summary>
+                <div class="career-entry">
+                  <div class="career-heading">
                     <span class="career-name">{j.name}</span>
                     {j.note && <span class="career-note">{j.note}</span>}
                     <span class="len">
                       {j.current && `${h.current} · `}
                       {formatMonths(j.months, locale)}
                     </span>
-                    <span class="career-toggle" aria-hidden="true">{locale === 'ko' ? '상세 보기' : 'Details'}</span>
-                  </summary>
+                  </div>
                   <div class="career-extra">
                     <div><span class="career-label">{locale === 'ko' ? '기간' : 'Period'}</span><p>{j.period}</p></div>
                     <div><span class="career-label">{locale === 'ko' ? '업무' : 'Role'}</span><p>{j.summary}</p></div>
@@ -87,7 +86,7 @@ const groups = stack(locale);
                       <ul>{j.highlights.map((item) => <li>{item}</li>)}</ul>
                     </div>
                   </div>
-                </details>
+                </div>
               </li>
             ))
           }
@@ -235,15 +234,11 @@ const groups = stack(locale);
   .home-meta a:hover { color: var(--color-accent); border-color: var(--color-accent); }
   .home-path { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.125rem; }
   .home-path > li { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 500; }
-  .career-entry summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.875rem; cursor: pointer; list-style: none; }
-  .career-entry summary::-webkit-details-marker { display: none; }
-  .career-entry summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 0.25rem; }
-  .career-entry summary span { font-size: 0.875rem; font-weight: 400; color: var(--color-muted); }
-  .career-entry summary .career-name { font-size: inherit; font-weight: 500; color: var(--color-fg); }
+  .career-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.875rem; }
+  .career-heading span { font-size: 0.875rem; font-weight: 400; color: var(--color-muted); }
+  .career-heading .career-name { font-size: inherit; font-weight: 500; color: var(--color-fg); }
   .home-path li .len { margin-left: auto; font-family: var(--font-mono); font-size: 0.8125rem; }
   .home-path li.now .len { color: var(--color-accent); }
-  .career-entry summary .career-toggle { color: var(--color-accent); font-size: 0.8125rem; }
-  .career-entry[open] .career-toggle { display: none; }
   .career-extra { margin: 0.875rem 0 0 0; padding: 1rem 0 0; border-top: 1px solid var(--color-border); display: grid; gap: 0.75rem; font-size: 1rem; font-weight: 400; line-height: 1.6; }
   .career-extra > div { display: grid; grid-template-columns: minmax(5rem, 7rem) 1fr; gap: 0.75rem; }
   .career-extra .career-label { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.875rem; }
