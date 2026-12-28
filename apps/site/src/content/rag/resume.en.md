@@ -71,23 +71,16 @@ nuvo (Private Photo Service · 2026.11 ~) is a private photo service that gather
 
 Project: Building a RAG AI agent over a semiconductor company's internal documents
 
-Since September 14, 2026, I have been dispatched to a semiconductor company (client) as a member of Clush, developing the agent's admin features and document data management tools for its in-house, document-based RAG AI agent. (React · Milvus · Oracle · S3)
+Since September 14, 2026, I have been dispatched to a semiconductor company (client) as a member of Clush, designing and developing document data quality and processing operations systems for its in-house, document-based RAG AI agent. (React · Milvus · Oracle · S3)
 
-Building the agent admin dashboard
-
-- Charts wired to aggregation APIs visualize token usage and user activity by period
-- Per-document search rankings provide a metric for how often RAG references each document
-
-Managing embedding data for about 60,000 documents in Milvus, improving consistency and contributing to the agent's answer accuracy
-
-- Improved the parser module based on analysis of embedding results
-- Corrected and backfilled bulk data errors in vector collections
-
-Building pipeline operations tools
-
-- Implemented per-stage processing and reprocessing for parsing, VLM interpretation and embedding
-- Introduced queue processing into the existing pipeline for more detailed status tracking
-- Document processing scheduling
+- Analyzed and improved approximately 60,000 documents and 8 million chunks, contributing to better RAG retrieval quality and Agent answer accuracy
+- Built a React-based Agent administration dashboard to visualize operational metrics, including token usage by period, user activity, and document search rankings
+- Designed and implemented a document processing operations system to record and track each pipeline stage, including parsing, VLM interpretation, and embedding
+  - Oracle table-based queue processing
+  - Stage-level versioning
+  - Processing history and data-state management
+  - Condition-based automated reprocessing
+  - Document processing scheduling
 
 ## Experience: Tripaid · iOS Native, 2025.10 ~ 2026.09
 
@@ -99,36 +92,26 @@ Refining iOS UI/UX and synchronizing services across platforms
 - Ensured consistency across platforms
 - Improved view maintainability through design componentization and tokenization
 
-Implementing common network interceptors and token automation
-
-- Removed redundancy by separating response and error handling into an interceptor layer
-- Automated authentication token injection and renewal
-- Improved debugging efficiency with custom logging
-
-Minimizing design overhead using Claude Design
-
-- Shared direction across teams using design samples
-- Converted design and translation results into native resources for rapid delivery
+- Centralized response and error handling, automated authentication token injection and refresh through a network interceptor layer, and improved the debugging environment with custom logging
+- Used Claude Design to create design samples for team alignment, then converted design and translation outputs into native resources for faster implementation
 
 ## Experience: holich, 2023.04 – 2025.02 · 1 year 11 months
 
 Let's Bee Philippine food delivery service (2024.07 – 2025.01 · Flutter)
 
-- Implemented UI/UX for User and Partner (Store Owner) apps
-- Integrated translation automation processes into feature development
+- Implemented UI/UX for user and partner apps using Flutter
+- Applied translation automation
 
-(Former) Let's Bee Clark area delivery service (2023.06 – 2024.11 · iOS) — UI/UX improvements and 5 feature additions
+Let's Bee Clark local delivery service (2023.06 – 2024.11 · iOS)
 
-- Resolved shopping cart synchronization issues
-- Implemented scroll position caching between tabs
-- Added password recovery feature
-- Handled Apple account deletion (token revoke)
-- Unified SNS sign-up information
+- Improved login and account-related UX, including logout state handling, password recovery, social sign-up consistency, and Apple account deletion with token revocation
+- Resolved key state-management issues such as cart synchronization and scroll position persistence across tabs
+- Improved UI/UX across delivery flows and addressed recurring user issues
 
 MyCONECT Hotel Contactless Service Platform (2023.04 – 2024.12 · iOS)
 
-- Identity verification based on face and ID recognition
-- Hourly reservation feature using a horizontal stack chart format
+- Implemented face recognition with Firebase ML Kit and ID recognition using an OCR library
+- Built a horizontal stacked chart UI to visualize booking data by hour and handled the API integration end to end
 
 ## Experience: Alpha Igloo, 2020.11 – 2022.03 · 1 year 5 months
 
