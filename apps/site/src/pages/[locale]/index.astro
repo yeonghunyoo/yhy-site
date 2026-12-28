@@ -58,10 +58,14 @@ const groups = stack(locale);
           <span>{h.experience} <b>{formatMonths(total, locale)}</b></span>
           <span>{h.now} <b>{h.nowAt}</b></span>
           <a href="https://github.com/yeonghunyoo" rel="noopener" class="home-gh" aria-label="GitHub — yeonghunyoo" title="github.com/yeonghunyoo">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span>
           </a>
         </p>
-        <p class="home-education"><span>{EDUCATION.label[locale]}</span><b>{EDUCATION.school[locale]}</b><span>{EDUCATION.degree[locale]} · {EDUCATION.period}</span></p>
+        <div class="home-education">
+          <h3>{EDUCATION.label[locale]}</h3>
+          <p><b>{EDUCATION.school[locale]}</b></p>
+          <p class="education-meta"><span>{EDUCATION.degree[locale]}</span><span>{EDUCATION.period}</span></p>
+        </div>
       </section>
 
       <section id="career" aria-labelledby="career-heading">
@@ -72,7 +76,7 @@ const groups = stack(locale);
               <li class:list={{ now: j.current }}>
                 <div class="career-entry">
                   <div class="career-heading">
-                    <span class="career-name">{j.name}</span>
+                    <h3 class="career-name">{j.name}</h3>
                     {j.note && <span class="career-note">{j.note}</span>}
                     <span class="len">
                       {j.current && `${h.current} · `}
@@ -80,8 +84,13 @@ const groups = stack(locale);
                     </span>
                   </div>
                   <div class="career-extra">
-                    <div><span class="career-label">{locale === 'ko' ? '기간' : 'Period'}</span><p>{j.period}</p></div>
-                    <div><span class="career-label">{locale === 'ko' ? '상세' : 'Details'}</span><ul>{j.highlights.map((item) => <li>{item}</li>)}</ul></div>
+                    <p class="career-period"><span class="career-label">{locale === 'ko' ? '기간' : 'Period'}</span> {j.period}</p>
+                    <p class="career-summary">{j.summary}</p>
+                    <ul class="career-highlights" role="list">
+                      {j.highlights.map(({ title, text }) => (
+                        <li><h4>{title}</h4><p>{text}</p></li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </li>
@@ -218,30 +227,41 @@ const groups = stack(locale);
   .home-kick { margin: 0 0 2rem; display: flex; align-items: baseline; gap: 0.6rem; font-family: var(--font-display); font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 700; color: var(--color-fg); letter-spacing: 0.01em; }
   .home-kick > span { color: var(--color-quiet); }
   .home-kick small { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 400; color: var(--color-muted); }
-  .home-gh { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 0 !important; color: var(--color-fg); transition: color 0.15s, scale 0.15s; }
-  .home-gh svg { width: 1.25rem; height: 1.25rem; }
-  .home-gh:hover { color: var(--color-accent); }
-  .home-gh:active { scale: 0.92; }
+  .home-gh { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; min-height: 44px; padding-inline: 0.75rem; border: 1px solid var(--color-border); border-radius: 8px; }
+  .home-gh svg { width: 1.125rem; height: 1.125rem; flex: none; }
+  .home-gh:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
   .home-statement { margin: 0; max-width: 22ch; font-size: clamp(1.75rem, 4.4vw, 3.25rem); line-height: 1.32; font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
   .home-statement span { color: var(--color-muted); }
   .home-lead { margin: 1.75rem 0 0; max-width: 46ch; color: var(--color-muted); font-size: 1rem; line-height: 1.8; }
-  .home-meta { margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.375rem; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-muted); }
+  .home-meta { margin: 2rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.375rem; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-muted); }
   .home-meta b { color: var(--color-fg); font-weight: 500; }
   .home-meta a { color: var(--color-fg); border-bottom: 1px solid var(--color-border); }
   .home-meta a:hover { color: var(--color-accent); border-color: var(--color-accent); }
-  .home-path { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.125rem; }
-  .home-path > li { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 500; }
+  .home-education { margin-top: 1.5rem; border-top: 1px solid var(--color-border); padding-top: 1rem; }
+  .home-education h3, .home-education p, .career-name, .career-extra p, .career-highlights h4 { margin: 0; }
+  .home-education h3, .career-label { color: var(--color-muted); font-size: 0.8125rem; }
+  .home-education b { font-weight: 600; }
+  .education-meta { display: flex; flex-wrap: wrap; gap: 0.125rem 0.875rem; color: var(--color-muted); font-size: 0.875rem; }
+  .home-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+  .career-entry { border-top: 1px solid var(--color-border); padding-top: 1rem; overflow-wrap: anywhere; }
   .career-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.875rem; }
-  .career-heading span { font-size: 0.875rem; font-weight: 400; color: var(--color-muted); }
-  .career-heading .career-name { font-size: inherit; font-weight: 500; color: var(--color-fg); }
-  .home-path li .len { margin-left: auto; font-family: var(--font-mono); font-size: 0.8125rem; }
+  .career-heading span { font-size: 0.875rem; color: var(--color-muted); }
+  .career-name { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 600; }
+  .career-heading .len { margin-inline-start: auto; font-family: var(--font-mono); font-size: 0.8125rem; }
   .home-path li.now .len { color: var(--color-accent); }
-  .career-extra { margin: 0.875rem 0 0 0; padding: 1rem 0 0; border-top: 1px solid var(--color-border); display: grid; gap: 0.75rem; font-size: 1rem; font-weight: 400; line-height: 1.6; }
-  .career-extra > div { display: grid; grid-template-columns: minmax(5rem, 7rem) 1fr; gap: 0.75rem; }
-  .career-extra .career-label { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.875rem; }
-  .career-extra p, .career-extra ul { margin: 0; }
-  .career-extra ul { padding-left: 1.2rem; }
-  .career-extra li + li { margin-top: 0.25rem; }
+  .career-extra { margin-top: 0.375rem; display: grid; gap: 0.75rem; line-height: 1.65; }
+  .career-period { color: var(--color-muted); font-size: 0.875rem; }
+  .career-label { margin-inline-end: 0.5rem; }
+  .career-summary { font-weight: 500; }
+  .career-highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem; }
+  .career-highlights li { border-inline-start: 2px solid var(--color-border); padding-inline-start: 0.75rem; }
+  .career-highlights h4 { font-size: 0.9375rem; font-weight: 600; }
+  .career-highlights p { color: var(--color-muted); font-size: 0.9375rem; }
+  @media (max-width: 36rem) {
+    #about .home-meta { display: grid; justify-items: start; }
+    .education-meta { display: grid; }
+    .career-heading .len { margin-inline-start: 0; }
+  }
   .home-stack { display: flex; flex-direction: column; gap: 1.75rem; }
   .home-stack .home-kick { margin-bottom: 0; }
   .home-stack h3 { margin: 0 0 0.75rem; font-size: 0.875rem; font-weight: 500; color: var(--color-muted); }
