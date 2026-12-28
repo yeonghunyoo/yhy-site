@@ -34,7 +34,7 @@ export interface Hero {
   dispose(): void;
 }
 
-export const STEP1: number;
-export const RESOLVE: number;
-export const FACE: number;
+export declare const STEP1: number;
+export declare const RESOLVE: number;
+export declare const FACE: number;
 export function createHero(canvas: HTMLCanvasElement, options?: HeroOptions): Hero;

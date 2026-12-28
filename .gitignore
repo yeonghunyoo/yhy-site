@@ -1,5 +1,6 @@
 # 모든 하위 폴더에 적용된다 (apps/*, packages/*)
 node_modules/
+.pnpm-store/
 dist/
 .astro/
 .wrangler/
