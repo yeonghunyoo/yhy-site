@@ -3,6 +3,7 @@
 //       pnpm seo:check --url https://bettercurl.dev — 블로그처럼 빌드에 없는 페이지(요청 때 그림)를 운영·로컬 주소에서 받아 같은 규칙으로(11/10, docs/08-blog.md).
 //       /sitemap-blog.xml의 주소를 그 origin에서 받는다
 // 오류 = 검색·공유에 바로 문제가 되는 것, 경고 = 고치면 좋은 것(종료 코드에 영향 없음). 라이브러리 없이 정규식으로 읽는다 — 빌드 HTML은 Astro가 만든 모양이 일정하다.
+import { sitemapDates } from './sitemap-dates.mjs';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -105,6 +106,12 @@ async function checkPage(path, html) {
   }
 
   // 3. 다국어
+  const english = hreflang.find((h) => h.lang === 'en');
+  for (const lang of ['en-US', 'en-GB']) {
+    const linksForRegion = hreflang.filter((h) => h.lang === lang);
+    if (english ? linksForRegion.length !== 1 || linksForRegion[0].href !== english.href : linksForRegion.length > 0)
+      err(path, lang + ' 링크는 영문판이 있을 때만 en 주소와 같아야 한다');
+  }
   const self = hreflang.find((h) => h.lang === locale);
   if (!self) err(path, 'hreflang에 자기 언어가 없다');
   else if (self.href !== canonical[0]) err(path, `hreflang 자기 주소 ≠ canonical: ${self.href}`);
@@ -191,7 +198,23 @@ if (ORIGIN) {
   for (const p of indexed) if (!sitemapLocs.includes(p.canonical)) err('sitemap-blog.xml', `canonical이 sitemap 주소와 다르다: ${p.canonical}`);
 } else if (!existsSync(sitemapFile)) err('sitemap.xml', '없음');
 else {
-  const locs = [...readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1]));
+  const dates = sitemapDates();
+  const locs = [];
+  for (const [, entry] of readFileSync(sitemapFile, 'utf8').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = decode(entry.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? '');
+    if (!loc) { err('sitemap.xml', 'loc 없음'); continue; }
+    locs.push(loc);
+    const page = byUrl.get(loc);
+    if (!page) continue;
+    const date = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    if (date !== dates[page.path]) err(loc, 'lastmod가 Git 변경일과 다르다');
+    const links = entry.match(/<xhtml:link\b[^>]*>/g) ?? [];
+    for (const { lang, href } of page.hreflang) {
+      if (lang === 'x-default') continue;
+      const matches = links.filter((link) => attr(link, 'hreflang') === lang);
+      if (matches.length !== 1 || attr(matches[0], 'href') !== href) err(loc, 'sitemap 언어 링크 불일치: ' + lang);
+    }
+  }
   const canonicals = new Set(indexed.map((p) => p.canonical).filter(Boolean));
   for (const u of locs) if (!canonicals.has(u)) err('sitemap.xml', `색인 페이지가 아닌 주소(없는 페이지·noindex): ${u}`);
   for (const u of canonicals) if (!locs.includes(u)) err('sitemap.xml', `빠진 페이지: ${u}`);

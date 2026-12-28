@@ -3,6 +3,13 @@ import { getCollection } from 'astro:content';
 import { locales, switchLocalePath, type Locale } from '../i18n';
 import { splitProjectId } from './projects';
 
+/** 미국·영국 영어는 공통 영문 URL을 사용한다. 언어 선택과 canonical은 그대로 둔다. */
+export function regionalLinks<T extends { locale: Locale }>(items: readonly T[]) {
+  return items.flatMap((item) =>
+    (item.locale === 'en' ? ['en', 'en-US', 'en-GB'] : [item.locale]).map((lang) => ({ item, lang })),
+  );
+}
+
 /** OG locale 표기 */
 export const ogLocale: Record<Locale, string> = { ko: 'ko_KR', en: 'en_US' };
 

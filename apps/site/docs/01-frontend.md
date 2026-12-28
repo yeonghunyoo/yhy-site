@@ -128,7 +128,9 @@ src/
 **11/05 구현 (`<head>` 쪽)**: 공용 헬퍼 `src/lib/seo.ts`(절대 URL·언어별 대응 경로·공개 페이지 목록)
 - `BaseLayout`: canonical, hreflang 절대 URL + `x-default`(→ `/`), OG(`type`·`site_name`·`title`·`description`·`url`·`locale`·`locale:alternate`), `twitter:card summary`. props `type`(프로젝트 상세 `article`)·`available`(본문이 한 언어뿐인 프로젝트)·`noindex`(404)
 - `src/pages/robots.txt.ts`: `/admin`·`/api/`·`/auth/`·`/media/` Disallow + sitemap 주소
-- `src/pages/sitemap.xml.ts`: 홈·개인정보처리방침·프로젝트 상세를 언어마다 `<url>` 하나, `xhtml:link`로 ko·en을 잇는다. 프로젝트는 컬렉션에서 자동
+- `src/pages/sitemap.xml.ts`: 홈·개인정보처리방침·프로젝트 상세를 언어마다 `<url>` 하나, `xhtml:link`로 ko·en을 잇는다. 프로젝트는 컬렉션에서 자동으로 가져온다.
+- 영문판이 있으면 HTML과 메인 사이트맵에서 `en`·`en-US`·`en-GB`가 같은 영문 주소를 가리킨다.
+- `scripts/sitemap-dates.mjs`는 빌드 시 홈(언어별 사전·프로젝트·경력·기술 목록), 개인정보처리방침, 프로젝트(언어별 본문·이미지)와 각 페이지 템플릿의 마지막 Git 커밋 날짜로 `lastmod`를 정한다. 커밋하지 않은 변경은 날짜에 반영되지 않는다. 전체 Git 이력이 없는 환경에서는 생략하므로 배포할 때 전체 이력을 받는다.
 - 11/05 배포(버전 `9caf7201`)
 - **11/05 OG 이미지·탭 제목**: `public/og.png`(1200×630, 11/09 `src/assets/og.png`로 옮김 — 아래) — 왼쪽 "BETTER CALL YH!" + 이름·직무 + 도메인, 오른쪽 히어로와 같은 픽셀 흉상. `scripts/hero/og.html`을 `pnpm site hero:og`가 헤드리스로 찍는다(모델·문구 바꾸면 다시). `og:image`(+크기·alt), `twitter:card summary_large_image`·`twitter:title/description/image`. 탭 제목은 홈 `Yeonghun.y | iOS 개발자 · 빌더`(en `iOS Engineer & Builder`), 그 밖 `페이지 — Yeonghun.y`(i18n `site.name`·`site.role`). 크롬 탭 호버 카드는 OG가 아니라 제목·파비콘·주소를 보여 준다 — 파비콘을 픽셀 `yh`(y 흰색, h 강조색)로 바꿈
 - **11/09 JSON-LD·`llms.txt`**: 화면과 같은 데이터(i18n·`career.ts`·`stack.ts`·projects 컬렉션)에서 만든다
