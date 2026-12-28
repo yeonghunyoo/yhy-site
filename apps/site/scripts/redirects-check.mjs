@@ -1,5 +1,6 @@
 // src/lib/redirects.ts 확인(11/09). 사용: node scripts/redirects-check.mjs — 틀리면 종료 코드 1
 import { redirectFor } from '../src/lib/redirects.ts';
+import { serveStaticPreview } from '../src/lib/preview.ts';
 
 const cases = [
   ['GET', 'https://bettercurl.dev/ko', 301, 'https://bettercurl.dev/ko/'],
@@ -25,5 +26,18 @@ for (const [method, url, status, location] of cases) {
   const ok = got[0] === status && (status === null || got[1] === location);
   if (!ok) fail++;
   console.log(ok ? 'ok  ' : 'FAIL', method, url, '→', got[0], got[1] ?? '');
+}
+const assets = { fetch: () => new Response('static page', { status: 200 }) };
+for (const [method, url, status, location] of [
+  ['GET', 'https://dev-portfolio-web.example.workers.dev/', 302, 'https://dev-portfolio-web.example.workers.dev/ko/'],
+  ['GET', 'https://dev-portfolio-web.example.workers.dev/ko/', 200],
+  ['GET', 'https://dev-portfolio-web.example.workers.dev/api/chat', 404],
+  ['GET', 'https://dev-portfolio-web.example.workers.dev/admin', 404],
+  ['POST', 'https://dev-portfolio-web.example.workers.dev/ko/', 405],
+]) {
+  const r = serveStaticPreview(new Request(url, { method }), assets);
+  const ok = r.status === status && (!location || r.headers.get('location') === location);
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'preview', method, url, '→', r.status, r.headers.get('location') ?? '');
 }
 process.exit(fail ? 1 : 0);

@@ -4,9 +4,13 @@
 import { handle } from '@astrojs/cloudflare/handler';
 import { redirectFor } from './lib/redirects';
 import { edgeTtl, withEdgeCache } from './lib/edge-cache';
+import { serveStaticPreview } from './lib/preview';
 
 export default {
   fetch(request, env, ctx) {
+    if ((env as Env & { SITE_ENV?: string }).SITE_ENV === 'preview') {
+      return serveStaticPreview(request, env.ASSETS);
+    }
     const redirect = redirectFor(request);
     if (redirect) return redirect;
     // 블로그(요청 때 R2에서 그린다)는 엣지에 잠깐 담는다 — 11/10, docs/08-blog.md
