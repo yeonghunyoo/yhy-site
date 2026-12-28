@@ -1,5 +1,5 @@
 ---
-title: handoff-agent
+title: 트윈빌드
 summary: Claude Design 핸드오프 패키지 1개로 iOS · Android · backend를 한 번에 만드는 Claude Code 플러그인.
 short: 디자인 핸드오프 1개로 iOS·Android·backend를 한 번에
 metric: { value: 39, unit: '%', label: '토큰 절감 · iOS·Android 각 8회' }

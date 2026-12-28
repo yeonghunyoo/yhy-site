@@ -11,7 +11,7 @@ source: { file: resume.ko.pdf, hash: 6d2a773d708f5296b660fa7245cbce238af30a4bc01
 
 While I have primarily focused on iOS native app development, I do not confine myself to a specific platform or role. When I encounter recurring problems while working, I build tools to solve them myself. I leave repetitive tasks to tools so I can focus on making services better.
 
-Recently, I solved the inefficiencies experienced while developing iOS and Android separately through a plugin called handoff-agent, and I am currently building a service called Forest using that tool.
+Recently, I solved the inefficiencies experienced while developing iOS and Android separately through a plugin called twbuild, and I am currently building a service called Forest using that tool.
 
 Total career experience is 4 years and 6 months (as of November 2026).
 
@@ -27,11 +27,11 @@ Skill: Swift, Kotlin (Compose), Dart, Flutter, TypeScript, Python, RxSwift, Fast
 
 Contact: hello@bettercurl.dev · GitHub [github.com/yeonghunyoo](https://github.com/yeonghunyoo)
 
-## Built: handoff-agent
+## Built: twbuild
 
 I build tools, and then I build services with those tools.
 
-handoff-agent (Claude Code plugin · 2026.09 ~) is a Claude Code plugin that creates iOS, Android, and backend simultaneously using a single Claude Design handoff package. Pipeline: 1 Design Handoff → Simultaneous implementation of iOS, Android, and backend.
+twbuild (Claude Code plugin · 2026.09 ~) is a Claude Code plugin that creates iOS, Android, and backend simultaneously using a single Claude Design handoff package. Pipeline: 1 Design Handoff → Simultaneous implementation of iOS, Android, and backend.
 
 - input: Claude Design output → refine: Layout tree (JSON) → interview: Spec document · Options table → iOS · Android · backend → verify: Inspection report · Merge
 - Refined Claude Design prototype output into a layout tree (JSON) structure — reduced implementation agent tokens by 39% (measured 8 times each for iOS and Android)
@@ -41,9 +41,9 @@ handoff-agent (Claude Code plugin · 2026.09 ~) is a Claude Code plugin that cre
 
 ## Built: Forest
 
-Forest (Sound mixing focus & meditation app · 2026.09 ~) is a meditation app that allows users to create their own sounds by mixing five natural sounds—waves, rain, wind, sand, and firewood—at desired ratios. I am currently developing iOS and Android native versions simultaneously using handoff-agent.
+Forest (Sound mixing focus & meditation app · 2026.09 ~) is a meditation app that allows users to create their own sounds by mixing five natural sounds—waves, rain, wind, sand, and firewood—at desired ratios. I am currently developing iOS and Android native versions simultaneously using twbuild.
 
-- Simultaneous iOS and Android native development using handoff-agent — SwiftUI · Jetpack Compose, using the same screen and component configurations
+- Simultaneous iOS and Android native development using twbuild — SwiftUI · Jetpack Compose, using the same screen and component configurations
 - Cloudflare Workers + Hono · D1 · R2 backend — near-zero cost at this scale without the burden of server management
 - AVAudioEngine-based 5-track simultaneous mixing player — volume per layer · presets · sleep timer
 

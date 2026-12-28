@@ -9,7 +9,7 @@ source: { file: resume.ko.pdf, hash: 6d2a773d708f5296b660fa7245cbce238af30a4bc01
 
 iOS 네이티브 앱 개발을 주로 맡아왔지만, 특정 플랫폼이나 직무에 저를 가두지 않습니다. 일하다 반복되는 문제를 만나면 도구를 직접 만들어 해결합니다. 반복은 도구에 맡기고, 서비스를 좋게 만드는 데 집중합니다.
 
-최근에는 iOS · Android를 따로 개발하며 겪은 비효율을 handoff-agent라는 플러그인으로 풀었고, 지금은 그 도구로 Forest라는 서비스를 만들고 있습니다.
+최근에는 iOS · Android를 따로 개발하며 겪은 비효율을 트윈빌드(twbuild)라는 플러그인으로 풀었고, 지금은 그 도구로 Forest라는 서비스를 만들고 있습니다.
 
 총 경력은 4년 6개월(2026년 11월 기준)입니다.
 
@@ -25,11 +25,11 @@ Skill: Swift, Kotlin (Compose), Dart, Flutter, TypeScript, Python, RxSwift, Fast
 
 연락처: hello@bettercurl.dev · GitHub [github.com/yeonghunyoo](https://github.com/yeonghunyoo)
 
-## 만든 것: handoff-agent
+## 만든 것: 트윈빌드
 
 도구를 만들고, 그 도구로 서비스를 만듭니다.
 
-handoff-agent (Claude Code 플러그인 · 2026.09 ~)는 Claude Design 핸드오프 패키지 1개로 iOS · Android · backend를 한 번에 만드는 Claude Code 플러그인입니다. 파이프라인: 디자인 핸드오프 1개 → iOS · Android · backend 동시 구현.
+트윈빌드(twbuild, Claude Code 플러그인 · 2026.09 ~)는 Claude Design 핸드오프 패키지 1개로 iOS · Android · backend를 한 번에 만드는 Claude Code 플러그인입니다. 파이프라인: 디자인 핸드오프 1개 → iOS · Android · backend 동시 구현.
 
 - input: Claude Design 산출물 → refine: 레이아웃 트리 (JSON) → interview: 스펙 문서 · 선택지 표 → iOS · Android · backend → verify: 검사 리포트 · Merge
 - Claude Design 프로토타입 산출물을 레이아웃 트리(JSON) 구조로 정제 — 구현 에이전트 토큰 39% 절감 (iOS · Android 각 8회 실측)
@@ -39,9 +39,9 @@ handoff-agent (Claude Code 플러그인 · 2026.09 ~)는 Claude Design 핸드오
 
 ## 만든 것: Forest
 
-Forest (사운드 믹싱 집중 & 명상 앱 · 2026.09 ~)는 파도 · 비 · 바람 · 모래 · 장작 다섯 가지 자연 소리를 원하는 비율로 섞어 나만의 소리를 만드는 명상 앱입니다. handoff-agent로 iOS · Android 네이티브 동시 개발 중입니다.
+Forest (사운드 믹싱 집중 & 명상 앱 · 2026.09 ~)는 파도 · 비 · 바람 · 모래 · 장작 다섯 가지 자연 소리를 원하는 비율로 섞어 나만의 소리를 만드는 명상 앱입니다. 트윈빌드(twbuild)로 iOS · Android 네이티브 동시 개발 중입니다.
 
-- handoff-agent를 활용한 iOS · Android 네이티브 동시 개발 — SwiftUI · Jetpack Compose, 같은 화면·컴포넌트 구성
+- 트윈빌드(twbuild)를 활용한 iOS · Android 네이티브 동시 개발 — SwiftUI · Jetpack Compose, 같은 화면·컴포넌트 구성
 - Cloudflare Workers + Hono · D1 · R2 백엔드 — 서버 관리 부담 없이, 이 규모에서 비용 거의 0
 - AVAudioEngine 기반 5트랙 동시 믹싱 플레이어 — 레이어별 볼륨 · 프리셋 · 수면 타이머
 

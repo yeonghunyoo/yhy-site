@@ -9,7 +9,7 @@ source: { file: forest.ko.pdf, hash: aae4694ced265f0fd21a4457d6b03515e54b0a816d8
 
 Forest(2026.09 ~)는 사운드 믹싱 집중 & 명상 앱입니다. 파도 · 비 · 바람 · 모래 · 장작 다섯 가지 자연 소리를 원하는 비율로 섞어 나만의 소리를 만듭니다. 잠들 때나 집중할 때 배경음으로 틀어두는 용도입니다.
 
-이 프로젝트는 handoff-agent를 활용해 사용자 인터뷰, 디자인 프로토타입을 기반으로 자동 생성되는 프로젝트로 iOS · Android 네이티브로 동시 개발 중입니다. 화면은 온보딩 · 홈 · 사운드 · 기록 4개입니다.
+이 프로젝트는 트윈빌드(twbuild)를 활용해 사용자 인터뷰, 디자인 프로토타입을 기반으로 자동 생성되는 프로젝트로 iOS · Android 네이티브로 동시 개발 중입니다. 화면은 온보딩 · 홈 · 사운드 · 기록 4개입니다.
 
 ![Forest 온보딩 화면 — 숨 쉴 틈을 위한 소리](/media/2651e564d5141a3a4cf8f1441069f7a0.jpg)
 
@@ -30,7 +30,7 @@ Forest(2026.09 ~)는 사운드 믹싱 집중 & 명상 앱입니다. 파도 · �
 
 ## 스킬
 
-Swift (SwiftUI), Kotlin (Compose), TypeScript, Hono, Cloudflare Workers, D1, R2, OpenAPI, handoff-agent
+Swift (SwiftUI), Kotlin (Compose), TypeScript, Hono, Cloudflare Workers, D1, R2, OpenAPI, twbuild
 
 ## 백엔드 — 왜 이렇게 골랐나
 
@@ -59,4 +59,4 @@ Android · Jetpack Compose
 - API 클라이언트, 오프라인 목업 폴백 계층 구현
 - 앱 상태 뷰모델과 단위 테스트 4개, 내비게이션 UI 테스트 1개 작성
 
-이 앱을 만든 도구는 handoff-agent(세 플랫폼을 한 번에 구현하는 플러그인)입니다.
+이 앱을 만든 도구는 트윈빌드(twbuild, 세 플랫폼을 한 번에 구현하는 플러그인)입니다.

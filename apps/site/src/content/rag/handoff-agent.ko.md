@@ -1,5 +1,5 @@
 ---
-title: handoff-agent — iOS · Android · backend 세 플랫폼을 한 번에 구현하는 플러그인
+title: 트윈빌드 — iOS · Android · backend 세 플랫폼을 한 번에 구현하는 플러그인
 source: { file: handoff-agent.ko.pdf, hash: 16e199f736e81d03a42f4e0efbd4f9ab03fafdf53a13a11f7518a6368e42c135, parser: pdf-unpdf, pages: 5 }
 ---
 
@@ -7,7 +7,7 @@ source: { file: handoff-agent.ko.pdf, hash: 16e199f736e81d03a42f4e0efbd4f9ab03fa
 
 ## 개요
 
-handoff-agent(2026.09 ~ · Claude Code 플러그인 · Python MCP)는 Claude Design의 handoff 패키지를 기반으로 iOS · Android · backend 세 플랫폼을 한 번에 구현하는 플러그인입니다.
+트윈빌드(twbuild, 2026.09 ~ · Claude Code 플러그인 · Python MCP)는 Claude Design의 handoff 패키지를 기반으로 iOS · Android · backend 세 플랫폼을 한 번에 구현하는 플러그인입니다.
 
 출발한 질문: 모든 게 다 정해져 있다면 세 플랫폼을 한 번에 개발해도 되지 않을까? 그리고 그 "정해진 것"이 수치로 말하는 정제된 산출물이라면, 에이전트가 각자의 언어로 옮기기만 해도 구현 정합성을 보장할 수 있지 않을까?
 

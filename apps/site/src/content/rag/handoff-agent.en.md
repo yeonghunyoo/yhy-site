@@ -1,5 +1,5 @@
 ---
-title: handoff-agent — A plugin that implements iOS, Android, and backend platforms all at once
+title: twbuild — A plugin that implements iOS, Android, and backend platforms all at once
 source: { file: handoff-agent.ko.pdf, hash: 16e199f736e81d03a42f4e0efbd4f9ab03fafdf53a13a11f7518a6368e42c135, parser: pdf-unpdf, pages: 5 }
 ---
 
@@ -9,7 +9,7 @@ source: { file: handoff-agent.ko.pdf, hash: 16e199f736e81d03a42f4e0efbd4f9ab03fa
 
 ## Overview
 
-handoff-agent (2026.09 ~ · Claude Code Plugin · Python MCP) is a plugin based on Claude Design's handoff package that implements three platforms—iOS, Android, and backend—simultaneously.
+twbuild (2026.09 ~ · Claude Code Plugin · Python MCP) is a plugin based on Claude Design's handoff package that implements three platforms—iOS, Android, and backend—simultaneously.
 
 The starting question: If everything is already decided, why not develop all three platforms at once? And if those "decisions" are refined outputs expressed in numerical values, can we guarantee implementation consistency simply by having agents translate them into their respective languages?
 

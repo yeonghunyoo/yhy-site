@@ -11,7 +11,7 @@ source: { file: forest.ko.pdf, hash: aae4694ced265f0fd21a4457d6b03515e54b0a816d8
 
 Forest (2026.09 ~) is a sound mixing, focus & meditation app. It allows users to create their own unique sounds by mixing five natural sounds—waves, rain, wind, sand, and firewood—at desired ratios. It is intended to be played as background audio while sleeping or focusing.
 
-This project is being developed simultaneously for iOS and Android natives, automatically generated based on user interviews and design prototypes using handoff-agent. There are four main screens: Onboarding, Home, Sound, and History.
+This project is being developed simultaneously for iOS and Android natives, automatically generated based on user interviews and design prototypes using twbuild. There are four main screens: Onboarding, Home, Sound, and History.
 
 ![Forest Onboarding Screen — Sounds for a moment to breathe](/media/2651e564d5141a3a4cf8f1441069f7a0.jpg)
 
@@ -32,7 +32,7 @@ This project is being developed simultaneously for iOS and Android natives, auto
 
 ## Skills
 
-Swift (SwiftUI), Kotlin (Compose), TypeScript, Hono, Cloudflare Workers, D1, R2, OpenAPI, handoff-agent
+Swift (SwiftUI), Kotlin (Compose), TypeScript, Hono, Cloudflare Workers, D1, R2, OpenAPI, twbuild
 
 ## Backend — Why these choices?
 
@@ -61,4 +61,4 @@ Android · Jetpack Compose
 - Implemented the API client and offline mockup fallback layer.
 - Wrote app state ViewModels, 4 unit tests, and 1 navigation UI test.
 
-The tool used to build this app is handoff-agent (a plugin that implements all three platforms at once).
+The tool used to build this app is twbuild (a plugin that implements all three platforms at once).
