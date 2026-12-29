@@ -290,3 +290,13 @@ WeKnora의 지식 그래프(Neo4j)·위키, 에이전트(ReAct) 모드, 웹 검�
 - 6: "RAG 어떻게 했어?" 질문에 출처 칩이 달린 답이 오고, 칩 클릭 시 해당 섹션으로 이동
 - 6: 문서를 고치고 `rag:build` → 벡터 갱신 후 `/admin/chat`의 자식 수와 벡터 수가 같다
 - 6: 공격 질문 점검 전부 통과(주입·유해 거절, 자해는 도움 안내, 섞인 요청은 포트폴리오 부분만)
+## 오프라인 RAGAS 평가
+
+운영 챗봇과 분리된 평가용 골든셋을 `scripts/rag-eval/dataset.json`에 둔다. 시작은 `dataset.example.json`을 복사해 질문·답변·근거 청크·기대 답변을 채우는 방식이다.
+
+```sh
+cp scripts/rag-eval/dataset.example.json scripts/rag-eval/dataset.json
+pnpm rag:eval
+```
+
+골든셋이 비어 있으면 현재 명령은 스키마만 검사하고 RAGAS 실행을 건너뛴다. 답변과 근거가 채워진 뒤 선택적 Python 환경에 `ragas`와 `datasets`를 설치하면 context precision/recall, faithfulness, answer relevancy를 계산한다. 평가 코드는 운영 Worker·D1·Vectorize를 변경하지 않는다.
