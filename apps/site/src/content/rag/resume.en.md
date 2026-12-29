@@ -73,7 +73,7 @@ Project: Building a RAG AI agent over a semiconductor company's internal documen
 
 Since September 14, 2026, I have been dispatched to a semiconductor company (client) as a member of Clush, designing and developing document data quality and processing operations systems for its in-house, document-based RAG AI agent. (React · Milvus · Oracle · S3)
 
-- Analyzed and improved approximately 60,000 documents and 8 million chunks, contributing to better RAG retrieval quality and Agent answer accuracy
+- Analyzed and improved tens of thousands of internal documents and millions of chunks, contributing to better RAG retrieval quality and Agent answer accuracy
 - Built a React-based Agent administration dashboard to visualize operational metrics, including token usage by period, user activity, and document search rankings
 - Designed and implemented a document processing operations system to record and track each pipeline stage, including parsing, VLM interpretation, and embedding
   - Oracle table-based queue processing
