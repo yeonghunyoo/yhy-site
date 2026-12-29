@@ -1,6 +1,6 @@
 {
   "site": {
-    "description": "Portfolio of yhy, a builder — what I made, why, and how it turned out.",
+    "description": "Portfolio of Yeonghun Yoo (유영훈), an iOS engineer and AI Agent builder working with RAG and multi-platform development.",
     "name": "Yeonghun.y",
     "role": "iOS Engineer & Builder",
     "ogAlt": "BETTER CALL YH! — Yeonghun Yoo, iOS Engineer & Builder (bettercurl.dev)",
@@ -142,7 +142,7 @@
     "expand": "Expand"
   },
   "home": {
-    "role": "Yeonghun Yoo · Software Engineer · iOS · Builder",
+    "role": "Yeonghun Yoo (유영훈) · Software Engineer · iOS · Builder",
     "phrase": [
       "I learn by making,",
       "and let the work do the talking."
@@ -163,7 +163,7 @@
     "letterNote": "Questions, or something we could build together? No sign-in needed; replies go to the email you leave.",
     "more": "Read more →",
     "hero": {
-      "title": "Yeonghun Yoo — Software Engineer · iOS · Builder",
+      "title": "Yeonghun Yoo (유영훈) — Software Engineer · iOS · Builder",
       "k1": "Software Engineer · iOS · Builder",
       "l1": "I don't confine myself to one platform or role.",
       "k2": "01 · a recurring problem",

@@ -1,6 +1,6 @@
 {
   "site": {
-    "description": "빌더 yhy의 포트폴리오 — 무엇을 왜 만들었고 결과가 어땠는지.",
+    "description": "유영훈(Yeonghun Yoo)의 포트폴리오 — iOS 개발, AI Agent와 RAG 서비스를 만듭니다.",
     "name": "Yeonghun.y",
     "role": "iOS 개발자 · 빌더",
     "ogAlt": "BETTER CALL YH! — Yeonghun Yoo, iOS Engineer & Builder (bettercurl.dev)",
@@ -142,7 +142,7 @@
     "expand": "펼치기"
   },
   "home": {
-    "role": "유영훈 · Software Engineer · iOS · Builder",
+    "role": "유영훈 (Yeonghun Yoo) · Software Engineer · iOS · Builder",
     "phrase": [
       "만들면서 배우고,",
       "만든 것으로 이야기합니다."
@@ -163,7 +163,7 @@
     "letterNote": "궁금한 점이나 함께하고 싶은 일이 있다면. 로그인 없이 보낼 수 있고, 답장은 적어 주신 메일로 갑니다.",
     "more": "자세히 →",
     "hero": {
-      "title": "유영훈 — Software Engineer · iOS · Builder",
+      "title": "유영훈 (Yeonghun Yoo) — Software Engineer · iOS · Builder",
       "k1": "Software Engineer · iOS · Builder",
       "l1": "플랫폼이나 직무에 저를 가두지 않습니다.",
       "k2": "01 · 반복되는 문제",
