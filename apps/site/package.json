@@ -20,6 +20,7 @@
     "rag:build:remote": "node scripts/rag-build.mjs --remote",
     "rag:sync:remote": "node scripts/rag-sync.mjs",
     "rag:reindex:api": "node scripts/rag-reindex-api.mjs",
+    "rag:eval": "python3 scripts/rag-eval/run.py",
     "rag:import": "node scripts/ingest/index.mjs",
     "rag:translate": "node scripts/rag-translate.mjs",
     "hero:preview": "node scripts/hero/serve.mjs",
