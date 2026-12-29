@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro build && wrangler dev",
     "deploy": "sh scripts/deploy.sh",
+    "deploy:preview": "sh scripts/preview.sh",
     "cf-typegen": "wrangler types",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",

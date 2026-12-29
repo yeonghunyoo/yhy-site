@@ -60,6 +60,49 @@ The goal of refinement is consistency verification. I transform what humans used
 - Prototype decorations not present in the app (fake status bars, home indicators, phone frames, runtime JS) are excluded from the tree.
 - The playing screen is classified as `type: modal` overlay, resulting in 4 trees — the extractor treats overlays as components rather than separate screens.
 
+## Why twbuild uses layout trees: measured change detection
+
+twbuild (commit `3cf54da`) extracted eight trees, including the shell and overlays, from Forest's 57,331-byte `design/forest.dc.html` (commit `2542568`). Home had 32 nodes, two conditional branches and the `openSettings` action. The shell had slots for Home, Sound and Stats.
+
+Changing only the settings button binding to `openSettingsProbe` altered exactly one node, `n.home.column0.row0.box1`. No nodes were added or removed, and the other seven tree hashes stayed the same. Appending a non-UI HTML comment changed none of the eight hashes.
+
+Changing the Home gap from 20px to 28px affected only `n.home.column0`. Changing the favorites visibility condition affected only `n.home.column0.if2`. Both runs left the other seven tree hashes unchanged.
+
+This gives SwiftUI and Compose a shared design contract and tells both teams which screen and node to review after a design change. The experiment tests change detection. It did not measure model tokens or visual parity, which require separate agent runs or screenshot and interaction comparisons. Raw results are kept in `scripts/rag-eval/twbuild-layout-evidence.json`.
+
+## Codex pilot: full HTML, Home HTML and Home tree
+
+The experiment reused the existing Forest Claude Design handoff. twbuild generated the tree. The Codex CLI default model (gpt-6-luna, low reasoning) generated one native source file for the Home heading, greeting, settings button and conditional favorites. Each input ran once on SwiftUI and Compose, six runs total. This was a single-turn generation task, separate from the full plugin pipeline.
+
+| Model input | SwiftUI input tokens | Compose input tokens |
+| --- | ---: | ---: |
+| Full HTML | 31,030 | 31,031 |
+| Home-only HTML | 13,937 | 13,938 |
+| Home layout tree | 15,486 | 15,487 |
+
+The tree used about 50% fewer input tokens than full HTML and about 11% more than Home-only HTML. The full-HTML reduction cannot be attributed to the tree format alone. Every generated file contained spacing of 20 and a settings action. Both tree outputs kept the original `showFavHero` condition. Among Home-only HTML outputs, Compose kept it. Replication, native builds, screenshots and interactions remain unverified.
+
+## Incremental edit token measurement
+
+One baseline conversation per platform held the same generated source and was forked for four variants. Each follow-up requested only a change of the outer Home spacing from 20 to 28. The supplied design was the full HTML, Home HTML, Home tree or the 98-byte node property delta. Each combination ran once using gpt-6-luna with low reasoning.
+
+| Follow-up input | SwiftUI input tokens | Compose input tokens | Mean |
+| --- | ---: | ---: | ---: |
+| Full HTML | 46,067 | 46,277 | 46,172 |
+| Home HTML | 28,974 | 29,184 | 29,079 |
+| Home tree | 30,522 | 30,732 | 30,627 |
+| Node property delta | 27,930 | 28,140 | 28,035 |
+
+The Home tree used about 50% fewer input tokens than full HTML during initial generation, but about 34% fewer when supplied for this follow-up. The node delta used about 39% fewer than resending full HTML and about 4% fewer than resending Home HTML. All eight outputs changed only the intended line. The reported input includes prior context and cached tokens. Cache hits varied, so these percentages do not measure cost savings. Visual parity and other edit types were not tested.
+
+## Runtime test: direct HTML checks vs. tree-based checks
+
+The Forest Home HTML DOM and twbuild tree independently produced the same contract: outer gap 20, favorites visibility from `showFavHero`, and settings action `openSettings`. A native Android View test app ran on an API 36 emulator. Accessibility bounds and visibility were inspected, and the button was tapped to observe the route.
+
+Both approaches accepted the two correct runs and caught all five planted faults: spacing 20→28 (53→74 device pixels), favorites always visible, favorites always hidden, wrong settings route, and no settings action. The methods tied on this small contract. Comparing rule reuse or maintenance cost across real iOS and Android implementations requires more tests. This was a test fixture, separate from Forest's actual Compose and SwiftUI app rendering.
+
+A separate-tree ablation extracted the HTML contract before importing twbuild. Both methods added a button-width rule. Both rejected a 32dp app button with a 40px design, and a 40dp app button after the design changed to 48px. Including these two additional cases, both methods agreed on two normal runs and seven injected faults. A separate layout tree was not required for this tested contract.
+
 ## Implementation 2: Server Generates Common Resources as Platform Constant Files
 
 The same content is generated side-by-side in Swift and Kotlin within `shared/generated/` (e.g., `Strings.swift`, `Strings.kt`, "generated by the server; never edit"). Similarly, `ApiRoutes`, `Screens`, `DesignTokens`, and `Icons` are also generated in both languages.
