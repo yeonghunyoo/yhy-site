@@ -1,0 +1,1366 @@
+{
+  "twbuild_commit": "3cf54da",
+  "forest_commit": "2542568",
+  "input": "design/forest.dc.html",
+  "input_bytes": 57331,
+  "input_sha256": "8f571cd7cd1dc4657653a1a4cde2c05825494f5708a2e2bc6d0ebba25bc9a746",
+  "screens": {
+    "onboarding": {
+      "screen": "onboarding",
+      "nodes": 15,
+      "unknown": [],
+      "icons": 0,
+      "raw_text": 1,
+      "classes": [],
+      "binds": [
+        "obButtonLabel",
+        "obSlide.desc",
+        "obSlide.title"
+      ],
+      "handlers": [
+        "nextOnboarding",
+        "skipOnboarding"
+      ],
+      "lists": 1,
+      "ifs": 1,
+      "screen_refs": [],
+      "style_binds": [
+        "d.style",
+        "obBlobStyle"
+      ],
+      "ok": true,
+      "hash": "9ccb07c83593",
+      "json_bytes": 5659
+    },
+    "home": {
+      "screen": "home",
+      "nodes": 32,
+      "unknown": [],
+      "icons": 1,
+      "raw_text": 4,
+      "classes": [],
+      "binds": [
+        "greeting",
+        "p.desc",
+        "p.name",
+        "streakCount"
+      ],
+      "handlers": [
+        "openSettings",
+        "p.open"
+      ],
+      "lists": 3,
+      "ifs": 2,
+      "screen_refs": [],
+      "style_binds": [
+        "p.wrapStyle"
+      ],
+      "ok": true,
+      "hash": "f1989b7c8566",
+      "json_bytes": 14118
+    },
+    "sound": {
+      "screen": "sound",
+      "nodes": 26,
+      "unknown": [],
+      "icons": 1,
+      "raw_text": 4,
+      "classes": [],
+      "binds": [
+        "c.label",
+        "p.desc",
+        "p.name"
+      ],
+      "handlers": [
+        "c.toggle",
+        "p.open",
+        "p.toggleFav",
+        "setSubTabMix",
+        "setSubTabSounds"
+      ],
+      "lists": 2,
+      "ifs": 3,
+      "screen_refs": [],
+      "style_binds": [
+        "c.checkStyle",
+        "c.style",
+        "p.favStyle",
+        "subTabStyle.mix",
+        "subTabStyle.sounds"
+      ],
+      "ok": true,
+      "hash": "5868c6ae2d0c",
+      "json_bytes": 10198
+    },
+    "stats": {
+      "screen": "stats",
+      "nodes": 25,
+      "unknown": [],
+      "icons": 0,
+      "raw_text": 5,
+      "classes": [],
+      "binds": [
+        "l.date",
+        "l.name",
+        "streakCount",
+        "t.count",
+        "t.name",
+        "w.label"
+      ],
+      "handlers": [],
+      "lists": 3,
+      "ifs": 1,
+      "screen_refs": [],
+      "style_binds": [],
+      "ok": true,
+      "hash": "1a6adc0e90ae",
+      "json_bytes": 9805
+    },
+    "shell": {
+      "screen": "shell",
+      "nodes": 14,
+      "unknown": [],
+      "icons": 3,
+      "raw_text": 3,
+      "classes": [],
+      "binds": [],
+      "handlers": [
+        "setTabHome",
+        "setTabSound",
+        "setTabStats"
+      ],
+      "lists": 0,
+      "ifs": 1,
+      "screen_refs": [
+        "home",
+        "sound",
+        "stats"
+      ],
+      "style_binds": [
+        "contentStyle",
+        "navStyle.home",
+        "navStyle.sound",
+        "navStyle.stats"
+      ],
+      "ok": true,
+      "hash": "5c7ce9529e3a",
+      "json_bytes": 6145
+    },
+    "nowPlaying": {
+      "screen": "nowPlaying",
+      "nodes": 21,
+      "unknown": [],
+      "icons": 3,
+      "raw_text": 1,
+      "classes": [],
+      "binds": [
+        "activeLayersText",
+        "nowPlayingIcon",
+        "o.label",
+        "playElapsedLabel",
+        "sheetTitle"
+      ],
+      "handlers": [
+        "closeNowPlaying",
+        "endPress",
+        "o.select",
+        "openMixer",
+        "startPress",
+        "togglePlay",
+        "toggleSleepPicker"
+      ],
+      "lists": 1,
+      "ifs": 0,
+      "screen_refs": [],
+      "style_binds": [
+        "nowPlayingStyle",
+        "npControlStyle",
+        "npHintStyle",
+        "o.style",
+        "sleepPopoverStyle"
+      ],
+      "ok": true,
+      "hash": "1e065dcce5c4",
+      "json_bytes": 9226
+    },
+    "settings": {
+      "screen": "settings",
+      "nodes": 44,
+      "unknown": [],
+      "icons": 0,
+      "raw_text": 18,
+      "classes": [],
+      "binds": [
+        "r.desc",
+        "r.label"
+      ],
+      "handlers": [
+        "closeSettings",
+        "r.toggle"
+      ],
+      "lists": 1,
+      "ifs": 0,
+      "screen_refs": [],
+      "style_binds": [
+        "r.knobStyle",
+        "r.trackStyle",
+        "settingsBackdropStyle",
+        "settingsSheetStyle"
+      ],
+      "ok": true,
+      "hash": "d889c2629048",
+      "json_bytes": 19289
+    },
+    "sheet": {
+      "screen": "sheet",
+      "nodes": 23,
+      "unknown": [],
+      "icons": 3,
+      "raw_text": 1,
+      "classes": [],
+      "binds": [
+        "ly.label",
+        "ly.value",
+        "sheetPlayLabel",
+        "sheetTitle"
+      ],
+      "handlers": [
+        "clearMix",
+        "closeSheet",
+        "ly.onChange",
+        "resetSheet",
+        "selectName",
+        "setCustomName",
+        "startNowPlaying"
+      ],
+      "lists": 1,
+      "ifs": 0,
+      "screen_refs": [],
+      "style_binds": [
+        "backdropStyle",
+        "clearIconStyle",
+        "layersScrollStyle",
+        "ly.trackStyle",
+        "nameSlotStyle",
+        "presetTitleStyle",
+        "resetTextStyle",
+        "sheetActionsStyle",
+        "sheetStyle"
+      ],
+      "ok": true,
+      "hash": "68bfa6055db8",
+      "json_bytes": 9400
+    }
+  },
+  "probes": [
+    {
+      "edit": "Change openSettings binding to openSettingsProbe",
+      "changed_screens": {
+        "home": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0.row0.box1"
+          ]
+        }
+      },
+      "before_handlers": [
+        "openSettings",
+        "p.open"
+      ],
+      "after_handlers": [
+        "openSettingsProbe",
+        "p.open"
+      ]
+    },
+    {
+      "edit": "Append a non-UI HTML comment",
+      "changed_screens": {}
+    }
+  ],
+  "controlled_regression": [
+    {
+      "case": "spacing",
+      "before": "gap:20px;min-height:100%",
+      "after": "gap:28px;min-height:100%",
+      "changed_screens": {
+        "home": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0"
+          ]
+        }
+      },
+      "pass_expected": true
+    },
+    {
+      "case": "action",
+      "before": "{{ openSettings }}",
+      "after": "{{ openSettingsProbe }}",
+      "changed_screens": {
+        "home": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0.row0.box1"
+          ]
+        }
+      },
+      "pass_expected": true
+    },
+    {
+      "case": "visibility",
+      "before": "{{ showFavHero }}",
+      "after": "{{ showFavHeroProbe }}",
+      "changed_screens": {
+        "home": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0.if2"
+          ]
+        }
+      },
+      "pass_expected": true
+    },
+    {
+      "case": "non_ui_comment",
+      "before": null,
+      "after": "\n<!-- non-UI probe -->\n",
+      "changed_screens": {},
+      "pass_expected": true
+    }
+  ],
+  "native_benchmark_input_only": {
+    "twbuild_commit": "3cf54da692b43e782d3fb6aa4e7557f0b58492ed",
+    "forest_commit": "2542568580d7cad307f2d27e9400ff783f20f347",
+    "model_requested": "sonnet",
+    "repeats": 3,
+    "mode": "input_only",
+    "sources": {
+      "full_html": {
+        "bytes": 57331,
+        "sha256": "8f571cd7cd1dc4657653a1a4cde2c05825494f5708a2e2bc6d0ebba25bc9a746"
+      },
+      "home_html": {
+        "bytes": 3691,
+        "sha256": "6a0ff17e520daa189705bde894b137399b2f6fe710f9a1b1cd54208a1f503306"
+      },
+      "home_tree": {
+        "bytes": 14118,
+        "sha256": "bd4afb432249a52d96a23669a204465a06648179b6d6340b37c40014bf39d5f5"
+      }
+    },
+    "runs": []
+  },
+  "codex_native_generation_pilot": {
+    "twbuild_commit": "3cf54da692b43e782d3fb6aa4e7557f0b58492ed",
+    "forest_commit": "2542568580d7cad307f2d27e9400ff783f20f347",
+    "engine": "codex",
+    "model_requested": null,
+    "repeats": 1,
+    "mode": "execute",
+    "sources": {
+      "full_html": {
+        "bytes": 57331,
+        "sha256": "8f571cd7cd1dc4657653a1a4cde2c05825494f5708a2e2bc6d0ebba25bc9a746"
+      },
+      "home_html": {
+        "bytes": 3691,
+        "sha256": "6a0ff17e520daa189705bde894b137399b2f6fe710f9a1b1cd54208a1f503306"
+      },
+      "home_tree": {
+        "bytes": 14118,
+        "sha256": "bd4afb432249a52d96a23669a204465a06648179b6d6340b37c40014bf39d5f5"
+      }
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "platform": "compose",
+        "variant": "full_html",
+        "source_file": "compose-full_html-1.kt",
+        "usage": {
+          "input_tokens": 31031,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 879,
+          "reasoning_output_tokens": 0
+        },
+        "total_input_tokens": 31031,
+        "turns": 1,
+        "tool_items": [],
+        "source_inspection": {
+          "home_gap_20": true,
+          "settings_action_reference": true,
+          "favorites_conditional": true,
+          "original_visibility_condition_showFavHero": false
+        }
+      },
+      {
+        "trial": 1,
+        "platform": "swiftui",
+        "variant": "home_html",
+        "source_file": "swiftui-home_html-1.swift",
+        "usage": {
+          "input_tokens": 13937,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 886,
+          "reasoning_output_tokens": 0
+        },
+        "total_input_tokens": 13937,
+        "turns": 1,
+        "tool_items": [],
+        "source_inspection": {
+          "home_gap_20": true,
+          "settings_action_reference": true,
+          "favorites_conditional": true,
+          "original_visibility_condition_showFavHero": false
+        }
+      },
+      {
+        "trial": 1,
+        "platform": "compose",
+        "variant": "home_html",
+        "source_file": "compose-home_html-1.kt",
+        "usage": {
+          "input_tokens": 13938,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 746,
+          "reasoning_output_tokens": 0
+        },
+        "total_input_tokens": 13938,
+        "turns": 1,
+        "tool_items": [],
+        "source_inspection": {
+          "home_gap_20": true,
+          "settings_action_reference": true,
+          "favorites_conditional": true,
+          "original_visibility_condition_showFavHero": true
+        }
+      },
+      {
+        "trial": 1,
+        "platform": "swiftui",
+        "variant": "home_tree",
+        "source_file": "swiftui-home_tree-1.swift",
+        "usage": {
+          "input_tokens": 15486,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 794,
+          "reasoning_output_tokens": 0
+        },
+        "total_input_tokens": 15486,
+        "turns": 1,
+        "tool_items": [],
+        "source_inspection": {
+          "home_gap_20": true,
+          "settings_action_reference": true,
+          "favorites_conditional": true,
+          "original_visibility_condition_showFavHero": true
+        }
+      },
+      {
+        "trial": 1,
+        "platform": "compose",
+        "variant": "home_tree",
+        "source_file": "compose-home_tree-1.kt",
+        "usage": {
+          "input_tokens": 15487,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 905,
+          "reasoning_output_tokens": 0
+        },
+        "total_input_tokens": 15487,
+        "turns": 1,
+        "tool_items": [],
+        "source_inspection": {
+          "home_gap_20": true,
+          "settings_action_reference": true,
+          "favorites_conditional": true,
+          "original_visibility_condition_showFavHero": true
+        }
+      },
+      {
+        "trial": 1,
+        "platform": "swiftui",
+        "variant": "full_html",
+        "source_file": "swiftui-full_html-1.swift",
+        "usage": {
+          "input_tokens": 31030,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1133,
+          "reasoning_output_tokens": 0
+        },
+        "total_input_tokens": 31030,
+        "turns": 1,
+        "tool_items": [],
+        "source_inspection": {
+          "home_gap_20": true,
+          "settings_action_reference": true,
+          "favorites_conditional": true,
+          "original_visibility_condition_showFavHero": false
+        }
+      }
+    ],
+    "model_observed_in_separate_default_model_probe": "gpt-6-luna",
+    "codex_cli_version": "0.155.1",
+    "reasoning_effort": "low",
+    "task": "Generate Forest Home heading, greeting, settings control and conditional favorites in one native source file.",
+    "validation": "Code inspection only. Native builds, device rendering and interactions were not run."
+  },
+  "codex_incremental_generation_pilot": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "twbuild_commit": "3cf54da692b43e782d3fb6aa4e7557f0b58492ed",
+    "forest_commit": "2542568580d7cad307f2d27e9400ff783f20f347",
+    "task": "Change only the outer Home gap from 20 to 28 in generated native code.",
+    "variants": {
+      "full_html": {
+        "bytes": 57331,
+        "sha256": "5eb2457d0b1219bab1f9a749d981d5be057ae4dc20aca1a397d250ef62f707c6"
+      },
+      "home_html": {
+        "bytes": 3691,
+        "sha256": "7e39b7ee35fca84414f48159cfdef3bff3700ea155a7102ea8bd9a4782c756b3"
+      },
+      "home_tree": {
+        "bytes": 14118,
+        "sha256": "43c6d53bcd7c2f64cd440ac07e540f91228e0a696b0dd90188441e455022c140"
+      },
+      "node_delta": {
+        "bytes": 98,
+        "sha256": "cf00bfe1c4668aafa4ff1a41fd240a89e1b6470760790da9756046952a7c1539"
+      }
+    },
+    "baselines": {
+      "swiftui": {
+        "usage": {
+          "input_tokens": 14227,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5,
+          "reasoning_output_tokens": 0
+        },
+        "code_sha256": "e1b6c55053fa1a7b9271469e792c8cda2666b10e67d235fb0243f8a686a7bb05"
+      },
+      "compose": {
+        "usage": {
+          "input_tokens": 14332,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5,
+          "reasoning_output_tokens": 0
+        },
+        "code_sha256": "f436ede5934699957d140a505e6f11ad20e25535d6d652b8493bf24b3a8745ee"
+      }
+    },
+    "runs": [
+      {
+        "platform": "swiftui",
+        "variant": "node_delta",
+        "usage": {
+          "input_tokens": 27930,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 799,
+          "reasoning_output_tokens": 0
+        },
+        "only_expected_line_changed": true,
+        "target_spacing_updated": true
+      },
+      {
+        "platform": "compose",
+        "variant": "full_html",
+        "usage": {
+          "input_tokens": 46277,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 905,
+          "reasoning_output_tokens": 0
+        },
+        "only_expected_line_changed": true,
+        "target_spacing_updated": true
+      },
+      {
+        "platform": "compose",
+        "variant": "home_tree",
+        "usage": {
+          "input_tokens": 30732,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 905,
+          "reasoning_output_tokens": 0
+        },
+        "only_expected_line_changed": true,
+        "target_spacing_updated": true
+      },
+      {
+        "platform": "compose",
+        "variant": "node_delta",
+        "usage": {
+          "input_tokens": 28140,
+          "cached_input_tokens": 12544,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 905,
+          "reasoning_output_tokens": 0
+        },
+        "only_expected_line_changed": true,
+        "target_spacing_updated": true
+      },
+      {
+        "platform": "swiftui",
+        "variant": "home_tree",
+        "usage": {
+          "input_tokens": 30522,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 799,
+          "reasoning_output_tokens": 0
+        },
+        "only_expected_line_changed": true,
+        "target_spacing_updated": true
+      },
+      {
+        "platform": "compose",
+        "variant": "home_html",
+        "usage": {
+          "input_tokens": 29184,
+          "cached_input_tokens": 12544,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 905,
+          "reasoning_output_tokens": 0
+        },
+        "only_expected_line_changed": true,
+        "target_spacing_updated": true
+      },
+      {
+        "platform": "swiftui",
+        "variant": "full_html",
+        "usage": {
+          "input_tokens": 46067,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 799,
+          "reasoning_output_tokens": 0
+        },
+        "only_expected_line_changed": true,
+        "target_spacing_updated": true
+      },
+      {
+        "platform": "swiftui",
+        "variant": "home_html",
+        "usage": {
+          "input_tokens": 28974,
+          "cached_input_tokens": 12544,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 799,
+          "reasoning_output_tokens": 0
+        },
+        "only_expected_line_changed": true,
+        "target_spacing_updated": true
+      }
+    ],
+    "mean_total_input_tokens_by_variant": {
+      "full_html": 46172.0,
+      "home_html": 29079.0,
+      "home_tree": 30627.0,
+      "node_delta": 28035.0
+    },
+    "absolute_source_match_count": 8
+  },
+  "design_regression": {
+    "twbuild_commit": "3cf54da692b43e782d3fb6aa4e7557f0b58492ed",
+    "forest_commit": "2542568580d7cad307f2d27e9400ff783f20f347",
+    "input_sha256": "8f571cd7cd1dc4657653a1a4cde2c05825494f5708a2e2bc6d0ebba25bc9a746",
+    "cases": [
+      {
+        "case": "home_spacing",
+        "group": "semantic_home",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": true,
+        "twbuild_changed_screens": [
+          "home"
+        ],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0"
+          ]
+        },
+        "twbuild_changed_fields": {
+          "n.home.column0": [
+            {
+              "field": "style.gap",
+              "before": "20px",
+              "after": "28px"
+            }
+          ]
+        }
+      },
+      {
+        "case": "settings_action",
+        "group": "semantic_home",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": true,
+        "twbuild_changed_screens": [
+          "home"
+        ],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0.row0.box1"
+          ]
+        },
+        "twbuild_changed_fields": {
+          "n.home.column0.row0.box1": [
+            {
+              "field": "on_click",
+              "before": "openSettings",
+              "after": "openSettingsProbe"
+            }
+          ]
+        }
+      },
+      {
+        "case": "favorite_visibility_binding",
+        "group": "semantic_home",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": true,
+        "twbuild_changed_screens": [
+          "home"
+        ],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0.if2"
+          ]
+        },
+        "twbuild_changed_fields": {
+          "n.home.column0.if2": [
+            {
+              "field": "when",
+              "before": "showFavHero",
+              "after": "showFavHeroProbe"
+            }
+          ]
+        }
+      },
+      {
+        "case": "greeting_binding",
+        "group": "semantic_home",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": true,
+        "twbuild_changed_screens": [
+          "home"
+        ],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0.row0.column0.text1"
+          ]
+        },
+        "twbuild_changed_fields": {
+          "n.home.column0.row0.column0.text1": [
+            {
+              "field": "bind",
+              "before": "greeting",
+              "after": "greetingProbe"
+            }
+          ]
+        }
+      },
+      {
+        "case": "recommended_heading",
+        "group": "semantic_home",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": true,
+        "twbuild_changed_screens": [
+          "home"
+        ],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0.column4.text0"
+          ]
+        },
+        "twbuild_changed_fields": {
+          "n.home.column0.column4.text0": [
+            {
+              "field": "text",
+              "before": "추천 믹싱",
+              "after": "추천 음악 믹싱"
+            }
+          ]
+        }
+      },
+      {
+        "case": "spaces_in_css",
+        "group": "equivalent_home",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": false,
+        "twbuild_changed_screens": [],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "twbuild_changed_fields": {}
+      },
+      {
+        "case": "css_property_order",
+        "group": "equivalent_home",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": false,
+        "twbuild_changed_screens": [],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "twbuild_changed_fields": {}
+      },
+      {
+        "case": "quote_style",
+        "group": "equivalent_home",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": false,
+        "twbuild_changed_screens": [],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "twbuild_changed_fields": {}
+      },
+      {
+        "case": "html_comment",
+        "group": "equivalent_home",
+        "source_changed_lines": 1,
+        "normalized_home_dom_changed": false,
+        "twbuild_changed_screens": [],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "twbuild_changed_fields": {}
+      },
+      {
+        "case": "svg_path_geometry",
+        "group": "layout_hash_limit",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": true,
+        "twbuild_changed_screens": [],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            "n.home.column0.if2.column0.row1.list0.row0.icon2"
+          ]
+        },
+        "twbuild_changed_fields": {
+          "n.home.column0.if2.column0.row1.list0.row0.icon2": [
+            {
+              "field": "svg",
+              "before": [
+                "M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"
+              ],
+              "after": [
+                "M8 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "case": "js_predicate_value",
+        "group": "layout_hash_limit",
+        "source_changed_lines": 2,
+        "normalized_home_dom_changed": false,
+        "twbuild_changed_screens": [],
+        "twbuild_home_nodes": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "twbuild_changed_fields": {}
+      },
+      {
+        "case": "insert_same_kind_sibling",
+        "group": "position_id_limit",
+        "source_changed_lines": 1,
+        "normalized_home_dom_changed": true,
+        "twbuild_changed_screens": [
+          "home"
+        ],
+        "twbuild_home_nodes": {
+          "added": [
+            "n.home.column0.box4",
+            "n.home.column0.column5",
+            "n.home.column0.column5.row1",
+            "n.home.column0.column5.row1.list0",
+            "n.home.column0.column5.row1.list0.group0",
+            "n.home.column0.column5.row1.list0.group0.box0",
+            "n.home.column0.column5.row1.list0.group0.text1",
+            "n.home.column0.column5.row1.list0.group0.text2",
+            "n.home.column0.column5.text0"
+          ],
+          "removed": [
+            "n.home.column0.column4",
+            "n.home.column0.column4.row1",
+            "n.home.column0.column4.row1.list0",
+            "n.home.column0.column4.row1.list0.group0",
+            "n.home.column0.column4.row1.list0.group0.box0",
+            "n.home.column0.column4.row1.list0.group0.text1",
+            "n.home.column0.column4.row1.list0.group0.text2",
+            "n.home.column0.column4.text0"
+          ],
+          "changed": [
+            "n.home.column0.box3"
+          ]
+        },
+        "twbuild_changed_fields": {
+          "n.home.column0.box3": [
+            {
+              "field": "style.min-height",
+              "before": "14px",
+              "after": "13px"
+            }
+          ]
+        }
+      }
+    ],
+    "token_codegen": [
+      {
+        "case": "accent_color",
+        "source_before": "--color-accent-300: #ffc6a5;",
+        "source_after": "--color-accent-300: #33aabb;",
+        "swift_declarations_changed": [
+          "static let accent300 = SwiftUI.Color(twHex: 0x33AABB)"
+        ],
+        "kotlin_declarations_changed": [
+          "val accent300 = androidx.compose.ui.graphics.Color(0xFF33AABB)"
+        ],
+        "changed_layout_hashes": [],
+        "stale_file_probes": {
+          "ios_stale": [
+            "apps/ios/App/Core/DesignSystem/Generated/Tokens.swift"
+          ],
+          "android_stale": [
+            "apps/android/app/src/main/kotlin/test/forest/core/designsystem/generated/Tokens.kt"
+          ]
+        }
+      },
+      {
+        "case": "spacing_token",
+        "source_before": "--space-1: 4.4px;",
+        "source_after": "--space-1: 5.5px;",
+        "swift_declarations_changed": [
+          "static let s1: CGFloat = 5.5"
+        ],
+        "kotlin_declarations_changed": [
+          "val s1 = 5.5.dp"
+        ],
+        "changed_layout_hashes": [],
+        "stale_file_probes": {
+          "ios_stale": [
+            "apps/ios/App/Core/DesignSystem/Generated/Tokens.swift"
+          ],
+          "android_stale": [
+            "apps/android/app/src/main/kotlin/test/forest/core/designsystem/generated/Tokens.kt"
+          ]
+        }
+      }
+    ],
+    "baseline_codegen_parity": {
+      "color": 32,
+      "dimension": 9
+    }
+  },
+  "android_runtime_contract_pilot": {
+    "forest_commit": "2542568580d7cad307f2d27e9400ff783f20f347",
+    "twbuild_commit": "3cf54da692b43e782d3fb6aa4e7557f0b58492ed",
+    "target": "Android native Java View fixture",
+    "api": "36",
+    "density_dpi": 420,
+    "contracts": {
+      "html_dom": {
+        "gap_dp": 20,
+        "condition": "showFavHero",
+        "action": "openSettings"
+      },
+      "twbuild_tree": {
+        "gap_dp": 20,
+        "condition": "showFavHero",
+        "action": "openSettings"
+      }
+    },
+    "cases": [
+      {
+        "case": "clean_true",
+        "oracle_failures": [],
+        "observed": {
+          "gap_px": 53,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [],
+          "twbuild_tree": []
+        }
+      },
+      {
+        "case": "clean_false",
+        "oracle_failures": [],
+        "observed": {
+          "gap_px": 53,
+          "favorites_input": false,
+          "favorites_visible": false,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [],
+          "twbuild_tree": []
+        }
+      },
+      {
+        "case": "gap_wrong",
+        "oracle_failures": [
+          "gap"
+        ],
+        "observed": {
+          "gap_px": 74,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "gap"
+          ],
+          "twbuild_tree": [
+            "gap"
+          ]
+        }
+      },
+      {
+        "case": "favorites_always",
+        "oracle_failures": [
+          "favorites"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "favorites_input": false,
+          "favorites_visible": true,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "favorites"
+          ],
+          "twbuild_tree": [
+            "favorites"
+          ]
+        }
+      },
+      {
+        "case": "favorites_never",
+        "oracle_failures": [
+          "favorites"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "favorites_input": true,
+          "favorites_visible": false,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "favorites"
+          ],
+          "twbuild_tree": [
+            "favorites"
+          ]
+        }
+      },
+      {
+        "case": "wrong_route",
+        "oracle_failures": [
+          "click"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": "stats"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "click"
+          ],
+          "twbuild_tree": [
+            "click"
+          ]
+        }
+      },
+      {
+        "case": "click_noop",
+        "oracle_failures": [
+          "click"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": null
+        },
+        "contract_failures": {
+          "html_dom": [
+            "click"
+          ],
+          "twbuild_tree": [
+            "click"
+          ]
+        }
+      }
+    ]
+  },
+  "android_runtime_separate_tree_ablation": {
+    "forest_commit": "2542568580d7cad307f2d27e9400ff783f20f347",
+    "twbuild_commit": "3cf54da692b43e782d3fb6aa4e7557f0b58492ed",
+    "target": "Android native Java View fixture",
+    "api": "36",
+    "density_dpi": 420,
+    "contracts": {
+      "original": {
+        "html_dom": {
+          "gap_dp": 20,
+          "condition": "showFavHero",
+          "action": "openSettings",
+          "button_width_dp": 40
+        },
+        "twbuild_tree": {
+          "gap_dp": 20,
+          "condition": "showFavHero",
+          "action": "openSettings",
+          "button_width_dp": 40
+        }
+      },
+      "revised": {
+        "html_dom": {
+          "gap_dp": 20,
+          "condition": "showFavHero",
+          "action": "openSettings",
+          "button_width_dp": 48
+        },
+        "twbuild_tree": {
+          "gap_dp": 20,
+          "condition": "showFavHero",
+          "action": "openSettings",
+          "button_width_dp": 48
+        }
+      }
+    },
+    "cases": [
+      {
+        "case": "clean_true",
+        "design": "original",
+        "oracle_failures": [],
+        "observed": {
+          "gap_px": 53,
+          "button_width_px": 105,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [],
+          "twbuild_tree": []
+        }
+      },
+      {
+        "case": "clean_false",
+        "design": "original",
+        "oracle_failures": [],
+        "observed": {
+          "gap_px": 53,
+          "button_width_px": 105,
+          "favorites_input": false,
+          "favorites_visible": false,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [],
+          "twbuild_tree": []
+        }
+      },
+      {
+        "case": "gap_wrong",
+        "design": "original",
+        "oracle_failures": [
+          "gap"
+        ],
+        "observed": {
+          "gap_px": 74,
+          "button_width_px": 105,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "gap"
+          ],
+          "twbuild_tree": [
+            "gap"
+          ]
+        }
+      },
+      {
+        "case": "favorites_always",
+        "design": "original",
+        "oracle_failures": [
+          "favorites"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "button_width_px": 105,
+          "favorites_input": false,
+          "favorites_visible": true,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "favorites"
+          ],
+          "twbuild_tree": [
+            "favorites"
+          ]
+        }
+      },
+      {
+        "case": "favorites_never",
+        "design": "original",
+        "oracle_failures": [
+          "favorites"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "button_width_px": 105,
+          "favorites_input": true,
+          "favorites_visible": false,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "favorites"
+          ],
+          "twbuild_tree": [
+            "favorites"
+          ]
+        }
+      },
+      {
+        "case": "wrong_route",
+        "design": "original",
+        "oracle_failures": [
+          "click"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "button_width_px": 105,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": "stats"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "click"
+          ],
+          "twbuild_tree": [
+            "click"
+          ]
+        }
+      },
+      {
+        "case": "click_noop",
+        "design": "original",
+        "oracle_failures": [
+          "click"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "button_width_px": 105,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": null
+        },
+        "contract_failures": {
+          "html_dom": [
+            "click"
+          ],
+          "twbuild_tree": [
+            "click"
+          ]
+        }
+      },
+      {
+        "case": "settings_width_wrong",
+        "design": "original",
+        "oracle_failures": [
+          "button_width"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "button_width_px": 84,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "button_width"
+          ],
+          "twbuild_tree": [
+            "button_width"
+          ]
+        }
+      },
+      {
+        "case": "design_width_bump_stale",
+        "design": "revised",
+        "oracle_failures": [
+          "button_width"
+        ],
+        "observed": {
+          "gap_px": 53,
+          "button_width_px": 105,
+          "favorites_input": true,
+          "favorites_visible": true,
+          "route": "settings"
+        },
+        "contract_failures": {
+          "html_dom": [
+            "button_width"
+          ],
+          "twbuild_tree": [
+            "button_width"
+          ]
+        }
+      }
+    ]
+  }
+}
